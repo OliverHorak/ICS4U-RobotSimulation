@@ -1,7 +1,9 @@
 package robot_simulation;
 
+import javafx.application.Application;
+
 public class Main {
     public static void main(String[] args) {
-        
+        Application.launch(RobotGUI.class, args);
     }
 }
