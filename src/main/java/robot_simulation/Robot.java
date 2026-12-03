@@ -1,5 +1,106 @@
 package robot_simulation;
 
+import static java.lang.Math.abs;
+import static java.lang.Math.sqrt;
+import java.util.ArrayList;
+import java.util.List;
+
 public class Robot {
+    private final int length;
+    private final int width;
+    private final int height;
+    private final double homeX;
+    private final double homeY;
+    private double dir = 0;
+    private double xVelLevel = 0;
+    private double yVelLevel = 0;
+    private double xVel;
+    private double yVel;
+    private double xPos;
+    private double yPos;
+    private double w;
+    private double l;
+    private static final double maxSpeed = 16;
+    private static final double response = 0.02;
+    private final double coastingFrictionPercentage;
+    private final List<Object> contents = new ArrayList<>();
     
+    public double[][] robotPoints;
+    
+    public Robot(int length, int width, int height, double homeX, double homeY, double coastingFrictionPercentage){
+        this.length = length;
+        this.width = width;
+        this.height = height;
+        this.homeX = homeX;
+        this.homeY = homeY;
+        xPos = homeX;
+        yPos = homeY;
+        this.w = width / 2.0;
+        this.l = length / 2.0;
+        this.coastingFrictionPercentage = coastingFrictionPercentage;
+        robotPoints = new double[][] {{-w, -w, w, w}, {-l, l, l, -l}};
+    }
+
+    public Robot(){
+        this(30,30,20,0 + 30/2,0 + 30/2, 0.25);
+    }
+
+    public void addVelocity(double speed, String velocityDirection){
+        switch (velocityDirection) {
+            case "west":
+                xVelLevel += speed;
+                break;
+            case "east":
+                xVelLevel -= speed;
+                break;
+            case "north":
+                yVelLevel += speed;
+                break;
+            case "south":
+                yVelLevel += speed;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void reset(){
+        xVel = 0;
+        yVel = 0;
+        xVelLevel = 0;
+        yVelLevel = 0;
+        xPos = homeX;
+        yPos = homeY;
+    }
+
+    public void stepPhysics(){
+        xVel = sqrt(abs(xVelLevel))*xVelLevel/abs(xVelLevel);
+        yVel = sqrt(abs(yVelLevel))*yVelLevel/abs(yVelLevel);
+        xPos = xPos + xVel;
+        yPos = yPos + yVel;
+        xVelLevel = (abs(xVelLevel) - 1*coastingFrictionPercentage)*xVelLevel/abs(xVelLevel);
+        yVelLevel = (abs(yVelLevel) - 1*coastingFrictionPercentage)*yVelLevel/abs(yVelLevel);
+    }
+
+    public int getLength() {return length;}
+    public int getWidth() {return width;}
+    public int getHeight() {return height;}
+    public double getXPos() {return xPos;}
+    public double getYPos() {return yPos;}
+    public double getXVel() {return xVel;}
+    public double getYVel() {return yVel;}
+    public double getDir() {return dir;}
+    public double getL() {return l;}
+    public double getW() {return w;}
+    public void setXPos(double xPos) {this.xPos = xPos;}
+    public void setYPos(double yPos) {this.yPos = yPos;}
+    public void setXVel (double xVel) {this.xVel = xVel;}
+    public void setYVel (double yVel) {this.yVel = yVel;}
+    public void setXVelLevel (double xVelLevel) {this.xVelLevel = xVelLevel;}
+    public void setYVelLevel (double yVelLevel) {this.yVelLevel = yVelLevel;}
+
+    public String getStatus() {
+        if(xVel == 0 && yVel == 0) return "Stopped";
+        else return "Moving";
+    }
 }
