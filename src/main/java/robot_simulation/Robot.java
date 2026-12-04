@@ -65,10 +65,8 @@ public class Robot {
     }
 
     public void reset(){
-        xVel = 0;
-        yVel = 0;
-        xVelLevel = 0;
-        yVelLevel = 0;
+        this.stopX();
+        this.stopY();
         xPos = homeX;
         yPos = homeY;
     }
@@ -80,6 +78,16 @@ public class Robot {
         yPos = yPos + yVel;
         xVelLevel = (abs(xVelLevel) - 1*coastingFrictionPercentage)*xVelLevel/abs(xVelLevel);
         yVelLevel = (abs(yVelLevel) - 1*coastingFrictionPercentage)*yVelLevel/abs(yVelLevel);
+    }
+
+    public void stopX(){
+        xVel=0;
+        xVelLevel=0;
+    }
+
+    public void stopY(){
+        yVel=0;
+        yVelLevel=0;
     }
 
     public int getLength() {return length;}
