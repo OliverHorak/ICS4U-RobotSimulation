@@ -1,9 +1,9 @@
 package robot_simulation;
 
 import static java.lang.Math.abs;
+import static java.lang.Math.signum;
 import static java.lang.Math.sqrt;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Robot {
     private final int length;
@@ -23,7 +23,7 @@ public class Robot {
     private static final double maxSpeed = 16;
     private static final double response = 0.02;
     private final double coastingFrictionPercentage;
-    private final List<Object> contents = new ArrayList<>();
+    private final ArrayList<Object> contents = new ArrayList<>();
     
     public double[][] robotPoints;
     
@@ -47,20 +47,11 @@ public class Robot {
 
     public void addVelocity(double speed, String velocityDirection){
         switch (velocityDirection) {
-            case "west":
-                xVelLevel += speed;
-                break;
-            case "east":
-                xVelLevel -= speed;
-                break;
-            case "north":
-                yVelLevel += speed;
-                break;
-            case "south":
-                yVelLevel += speed;
-                break;
-            default:
-                break;
+            case "west" -> xVelLevel += speed;
+            case "east" -> xVelLevel -= speed;
+            case "north" -> yVelLevel += speed;
+            case "south" -> yVelLevel -= speed;
+            default -> {}
         }
     }
 
@@ -72,12 +63,12 @@ public class Robot {
     }
 
     public void stepPhysics(){
-        xVel = sqrt(abs(xVelLevel))*xVelLevel/abs(xVelLevel);
-        yVel = sqrt(abs(yVelLevel))*yVelLevel/abs(yVelLevel);
+        xVel = sqrt(abs(xVelLevel))*signum(xVelLevel);
+        yVel = sqrt(abs(yVelLevel))*signum(yVelLevel);
         xPos = xPos + xVel;
         yPos = yPos + yVel;
-        xVelLevel = (abs(xVelLevel) - 1*coastingFrictionPercentage)*xVelLevel/abs(xVelLevel);
-        yVelLevel = (abs(yVelLevel) - 1*coastingFrictionPercentage)*yVelLevel/abs(yVelLevel);
+        xVelLevel = (abs(xVelLevel) - 1*coastingFrictionPercentage)*signum(xVelLevel);
+        yVelLevel = (abs(yVelLevel) - 1*coastingFrictionPercentage)*signum(yVelLevel);
     }
 
     public void stopX(){

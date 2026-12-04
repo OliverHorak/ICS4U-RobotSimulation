@@ -1,4 +1,5 @@
 package robot_simulation;
+
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.geometry.HPos;
@@ -15,8 +16,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class RobotGUI extends Application {
-    private static final String panelStyle = "-fx-background-color: #2e2e2e; -fx-text-fill: #D9D9D9; -fx-border-color: #979797; -fx-border-radius: 4px; -fx-background-radius: 4px; -fx-border-width: 1px;";
-    private static final String pressedStyle = panelStyle + " -fx-background-color: #232323;";
+    private static final String PANEL_STYLE = "-fx-background-color: #2e2e2e; -fx-text-fill: #D9D9D9; -fx-border-color: #979797; -fx-border-radius: 4px; -fx-background-radius: 4px; -fx-border-width: 1px;";
+    private static final String PRESSED_STYLE = PANEL_STYLE + " -fx-background-color: #232323;";
 
     private final Robot robot5024 = new Robot();
     private Font defaultFont;
@@ -28,48 +29,48 @@ public class RobotGUI extends Application {
 
         Button resetButton = new Button("Reset");
         resetButton.setFont(defaultFont);
-        resetButton.setStyle(panelStyle);
+        resetButton.setStyle(PANEL_STYLE);
         resetButton.setPrefSize(100,45);
-        resetButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { resetButton.setStyle(pressedStyle); });
-        resetButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { resetButton.setStyle(panelStyle); });
+        resetButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { resetButton.setStyle(PRESSED_STYLE); });
+        resetButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { resetButton.setStyle(PANEL_STYLE); });
 
         Button northButton = new Button("North");
         northButton.setFont(defaultFont);
-        northButton.setStyle(panelStyle);
+        northButton.setStyle(PANEL_STYLE);
         northButton.setPrefSize(185,70);
-        northButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { northButton.setStyle(pressedStyle); });
-        northButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { northButton.setStyle(panelStyle); });
+        northButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { northButton.setStyle(PRESSED_STYLE); });
+        northButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { northButton.setStyle(PANEL_STYLE); });
 
         Button southButton = new Button("South");
         southButton.setFont(defaultFont);
-        southButton.setStyle(panelStyle);
+        southButton.setStyle(PANEL_STYLE);
         southButton.setPrefSize(185,70);
-        southButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { southButton.setStyle(pressedStyle); });
-        southButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { southButton.setStyle(panelStyle); });
+        southButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { southButton.setStyle(PRESSED_STYLE); });
+        southButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { southButton.setStyle(PANEL_STYLE); });
 
         Button eastButton = new Button("East");
         eastButton.setFont(defaultFont);
-        eastButton.setStyle(panelStyle);
+        eastButton.setStyle(PANEL_STYLE);
         eastButton.setPrefSize(100,80);
-        eastButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { eastButton.setStyle(pressedStyle); });
-        eastButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { eastButton.setStyle(panelStyle); });
+        eastButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { eastButton.setStyle(PRESSED_STYLE); });
+        eastButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { eastButton.setStyle(PANEL_STYLE); });
 
         Button westButton = new Button("West");
         westButton.setFont(defaultFont);
-        westButton.setStyle(panelStyle);
+        westButton.setStyle(PANEL_STYLE);
         westButton.setPrefSize(100,80);
-        westButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { westButton.setStyle(pressedStyle); });
-        westButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { westButton.setStyle(panelStyle); });
+        westButton.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> { westButton.setStyle(PRESSED_STYLE); });
+        westButton.addEventFilter(MouseEvent.MOUSE_RELEASED, e -> { westButton.setStyle(PANEL_STYLE); });
 
         Label robotStatus = new Label("Robot Status:");
         robotStatus.setFont(defaultFont);
-        robotStatus.setStyle(panelStyle + " -fx-padding: 12px;");
+        robotStatus.setStyle(PANEL_STYLE + " -fx-padding: 12px;");
         robotStatus.setAlignment(Pos.TOP_LEFT);
         robotStatus.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
         Label robotPos = new Label("X:\nY:\nDir:");
         robotPos.setFont(defaultFont);
-        robotPos.setStyle(panelStyle + " -fx-padding: 8px;");
+        robotPos.setStyle(PANEL_STYLE + " -fx-padding: 8px;");
         robotPos.setAlignment(Pos.BOTTOM_CENTER);
         robotPos.setPrefSize(100, 80);
 
@@ -129,6 +130,7 @@ public class RobotGUI extends Application {
                 if (northButton.isPressed()) robot5024.addVelocity(5, "north");
                 if (southButton.isPressed()) robot5024.addVelocity(5, "south");
                 if (westButton.isPressed()) robot5024.addVelocity(5, "west");
+                if (eastButton.isPressed()) robot5024.addVelocity(5, "east");
 
                 robot5024.stepPhysics();
                 field.update();
