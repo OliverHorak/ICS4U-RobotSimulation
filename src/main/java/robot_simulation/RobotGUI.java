@@ -1,27 +1,16 @@
 package robot_simulation;
-import java.util.ArrayList;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -75,7 +64,7 @@ public class RobotGUI extends Application {
         Label robotStatus = new Label("Robot Status:");
         robotStatus.setFont(defaultFont);
         robotStatus.setStyle(panelStyle + " -fx-padding: 12px;");
-        robotStatus.setAlignment(Pos.TOP_RIGHT);
+        robotStatus.setAlignment(Pos.TOP_LEFT);
         robotStatus.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
         Label robotPos = new Label("X:\nY:\nDir:");
