@@ -80,6 +80,10 @@ public class RobotGUI extends Application {
             robot5024.reset();
             field.update();
         });
+        northButton.setOnAction(e ->{robot5024.addVelocity(5, "north");});
+        eastButton.setOnAction(e ->{robot5024.addVelocity(5, "east");});
+        southButton.setOnAction(e ->{robot5024.addVelocity(5, "south");});
+        westButton.setOnAction(e ->{robot5024.addVelocity(5, "west");});
 
         // 3 columns x 4 rows, adding up to 1080 x 720
         GridPane grid = new GridPane();
@@ -127,10 +131,10 @@ public class RobotGUI extends Application {
                 }
                 last = now;
                 
-                if (northButton.isPressed()) robot5024.addVelocity(5, "north");
-                if (southButton.isPressed()) robot5024.addVelocity(5, "south");
-                if (westButton.isPressed()) robot5024.addVelocity(5, "west");
-                if (eastButton.isPressed()) robot5024.addVelocity(5, "east");
+                if (northButton.isPressed()) robot5024.addVelocity(5, "north"); else if (!southButton.isPressed()) {robot5024.setYVelLevel(0);robot5024.coastY();}
+                if (southButton.isPressed()) robot5024.addVelocity(5, "south"); else if (!northButton.isPressed()) {robot5024.setYVelLevel(0);robot5024.coastY();}
+                if (eastButton.isPressed()) robot5024.addVelocity(5, "east"); else if (!westButton.isPressed()) {robot5024.setXVelLevel(0);robot5024.coastX();}
+                if (westButton.isPressed()) robot5024.addVelocity(5, "west"); else if(!eastButton.isPressed()) {robot5024.setXVelLevel(0);robot5024.coastX();}
 
                 robot5024.stepPhysics();
                 field.update();

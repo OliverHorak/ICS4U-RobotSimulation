@@ -1,8 +1,5 @@
 package robot_simulation;
 
-import static java.lang.Math.abs;
-import static java.lang.Math.signum;
-import static java.lang.Math.sqrt;
 import java.util.ArrayList;
 
 public class Robot {
@@ -20,8 +17,8 @@ public class Robot {
     private double yPos;
     private double w;
     private double l;
-    private static final double maxSpeed = 16;
-    private static final double response = 0.02;
+    private static final double MAX_SPEED = 16;
+    private static final double RESPONSE = 0.02;
     private final double coastingFrictionPercentage;
     private final ArrayList<Object> contents = new ArrayList<>();
     
@@ -42,7 +39,7 @@ public class Robot {
     }
 
     public Robot(){
-        this(30,30,20,0 + 30/2,0 + 30/2, 0.25);
+        this(30,30,20,0 + 30/2,0 + 30/2, 0.05);
     }
 
     public void addVelocity(double speed, String velocityDirection){
@@ -63,13 +60,21 @@ public class Robot {
     }
 
     public void stepPhysics(){
-        xVel = sqrt(abs(xVelLevel))*signum(xVelLevel);
-        yVel = sqrt(abs(yVelLevel))*signum(yVelLevel);
-        xPos = xPos + xVel;
-        yPos = yPos + yVel;
-        xVelLevel = (abs(xVelLevel) - 1*coastingFrictionPercentage)*signum(xVelLevel);
-        yVelLevel = (abs(yVelLevel) - 1*coastingFrictionPercentage)*signum(yVelLevel);
+        double xTarget = MAX_SPEED * Math.tanh(xVelLevel / 2);
+        double yTarget = MAX_SPEED * Math.tanh(yVelLevel / 2);
+
+        xVel += (xTarget - xVel) * RESPONSE;
+        yVel += (yTarget - yVel) * RESPONSE;
+        xPos += xVel;
+        yPos += yVel;
+        if (Math.abs(xVelLevel) < 0.000001) xVelLevel = 0;
+        if (Math.abs(yVelLevel) < 0.000001) yVelLevel = 0;
+        if (Math.abs(xVel) < 0.01 && xTarget == 0) xVel = 0;
+        if (Math.abs(yVel) < 0.01 && yTarget == 0) yVel = 0;
     }
+
+    public void coastX(){xVel *= 1 - coastingFrictionPercentage;}
+    public void coastY(){yVel *= 1 - coastingFrictionPercentage;}
 
     public void stopX(){
         xVel=0;
