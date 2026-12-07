@@ -8,7 +8,6 @@ public class Robot {
     private final int height;
     private final double homeX;
     private final double homeY;
-    private double dir = 0;
     private double xVelLevel = 0;
     private double yVelLevel = 0;
     private double xVel;

@@ -7,8 +7,8 @@ import javafx.scene.paint.Color;
 public class SimulationPanel extends Canvas {
     GraphicsContext sceneDrawer = this.getGraphicsContext2D();
 
-    public static final double FIELD_WIDTH = 600;
-    public static final double FIELD_HEIGHT = 300;
+    private static final double FIELD_WIDTH = 600;
+    private static final double FIELD_HEIGHT = 300;
     private static final double MARGIN = 5;
     private double correction;
 
