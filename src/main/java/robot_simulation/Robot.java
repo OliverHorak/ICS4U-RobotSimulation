@@ -47,8 +47,8 @@ public class Robot {
 
     public void addVelocity(double speed, String velocityDirection){
         switch (velocityDirection) {
-            case "west" -> xVelLevel += speed;
-            case "east" -> xVelLevel -= speed;
+            case "west" -> xVelLevel -= speed;
+            case "east" -> xVelLevel += speed;
             case "north" -> yVelLevel += speed;
             case "south" -> yVelLevel -= speed;
             default -> {}
