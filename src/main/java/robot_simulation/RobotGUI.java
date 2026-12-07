@@ -72,7 +72,7 @@ public class RobotGUI extends Application {
         robotPos.setFont(defaultFont);
         robotPos.setStyle(PANEL_STYLE + " -fx-padding: 8px;");
         robotPos.setAlignment(Pos.BOTTOM_CENTER);
-        robotPos.setPrefSize(100, 80);
+        robotPos.setPrefSize(180, 80);
 
         SimulationPanel field = new SimulationPanel(robot5024);
 

@@ -93,7 +93,17 @@ public class Robot {
     public double getYPos() {return yPos;}
     public double getXVel() {return xVel;}
     public double getYVel() {return yVel;}
-    public double getDir() {return dir;}
+    public String getDir() {
+        if (xVel>0&&yVel>0) {return "North-East";}
+        else if (xVel>0&&yVel<0) {return "South-East";}
+        else if (xVel<0&&yVel<0) {return "South-West";}
+        else if (xVel<0&&yVel>0) {return "North-West";}
+        else if (xVel<0&&yVel==0) {return "West";}
+        else if (xVel==0&&yVel>0) {return "North";}
+        else if (xVel>0&&yVel==0) {return "East";}
+        else if (xVel==0&&yVel<0) {return "South";}
+        else {return "0";}
+    }
     public double getL() {return l;}
     public double getW() {return w;}
     public void setXPos(double xPos) {this.xPos = xPos;}
