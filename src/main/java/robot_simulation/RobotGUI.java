@@ -85,7 +85,6 @@ public class RobotGUI extends Application {
         southButton.setOnAction(e ->{robot5024.addVelocity(5, "south");});
         westButton.setOnAction(e ->{robot5024.addVelocity(5, "west");});
 
-        // 3 columns x 4 rows, adding up to 1080 x 720
         GridPane grid = new GridPane();
         grid.setPrefSize(1080, 720);
         grid.setStyle("-fx-background-color: #1e1e1e;");
@@ -148,51 +147,4 @@ public class RobotGUI extends Application {
         primaryStage.show();
         physics.start();
     }
-    /*RobotGUI.java
-    Robot 5024 = new Robot
-    Button north
-    north.xPos = middle
-    north.yPos = top
-    Button south
-    south.xPos = middle
-    south.yPos = bottom middle
-    Button east
-    north.xPos = right
-    north.yPos = middle
-    Button west
-    north.xPos = left
-    north.yPos = middle
-    Button reset
-    north.xPos = left
-    north.yPos = top
-    Panel robotStatus
-    robotStatus.xPos = middle
-    robotStatus.yPos = bottom
-    Panel robotPos
-    robotPos.xPos = right
-    robotPos.yPos = top
-    EVENT west equals pressed
-    5024.addVelocity 1,west
-    end EVENT
-    EVENT east equals pressed
-    5024.addVelocity 1,east
-    end EVENT
-    EVENT north equals pressed
-    5024.addVelocity 1,north
-    end EVENT
-    EVENT south equals pressed
-    5024.addVelocity 1,south
-    end EVENT
-    WHILE reset button is not pressed
-    robotStatus.println(Robot.Status)
-    robotPos.println(Robot.xPos)
-    robotPos.println(Robot.yPos)
-    robotPos.println(Robot.dir)
-    5024.stepPhysics
-    SimulationPanel.update
-    end WHILE
-    IF resetButton equals pressed
-    5024.reset
-    end IF
-     */
 }

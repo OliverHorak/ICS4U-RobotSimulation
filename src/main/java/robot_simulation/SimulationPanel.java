@@ -12,7 +12,6 @@ public class SimulationPanel extends Canvas {
     private static final double MARGIN = 5;
     private double correction;
 
-    // {x values, y values}: outline and centre line. Replace with your field's shape.
     private final double[][][] fieldLines = {
         {{0, FIELD_WIDTH, FIELD_WIDTH, 0}, {0, 0, FIELD_HEIGHT, FIELD_HEIGHT}},
         {{FIELD_WIDTH / 2, FIELD_WIDTH / 2}, {0, FIELD_HEIGHT}}
